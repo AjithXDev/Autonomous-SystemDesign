@@ -7,65 +7,41 @@ import os
 
 load_dotenv()
 
-groq_api_key = os.getenv("GROQ_API_KEY")
+def main():
+    llm = ChatGroq(
+        model="groq/llama-3.1-8b-instant",
+        temperature=0.4,  # ⚠️ rate-limit safe
+        api_key=os.getenv("GROQ_API_KEY")
+    )
 
+    user_prompt = input("Enter your system requirement: ")
 
-def create_crew(llm, user_prompt):
-
-# unpacking the return agents
-    (
-        requirement_agent,
-        planning_agent,
-        architect_agent,
-        flow_agent,
-        final_agent
-    ) = create_agents(llm)
+    requirement_agent, architect_agent, final_agent = create_agents(llm)
 
     tasks = create_tasks(
-        requirement_agent,
-        planning_agent,
-        architect_agent,
-        flow_agent,
-        final_agent,
-        user_prompt
+        requirement_agent=requirement_agent,
+        architect_agent=architect_agent,
+        final_agent=final_agent,
+        user_prompt=user_prompt
     )
 
     crew = Crew(
-        agents=[
-            requirement_agent,
-            planning_agent,
-            architect_agent,
-            flow_agent,
-            final_agent
-        ],
+        agents=[requirement_agent, architect_agent, final_agent],
         tasks=tasks,
         process=Process.sequential,
         verbose=True
     )
 
-    return crew
-
-
-
-def main():
-    llm = ChatGroq(
-        model="groq/llama-3.1-8b-instant",
-
-        temperature=0.1,
-        api_key=groq_api_key
-    )
-
-    user_prompt = input("Enter your system requirement: ")
-
-    crew = create_crew(llm=llm, user_prompt=user_prompt)
-
     result = crew.kickoff()
 
-    print("\n========== FINAL SYSTEM DESIGN DOCUMENT ==========\n")
-    print(result)
+    # 🔥 FIX: CrewOutput → string
+    final_output = str(result)
 
-    with open("final_output.md", "w") as f:
-        f.write(result)
+    print("\n========== FINAL SYSTEM DESIGN DOCUMENT ==========\n")
+    print(final_output)
+
+    with open("final_output.md", "w", encoding="utf-8") as f:
+        f.write(final_output)
 
 if __name__ == "__main__":
     main()

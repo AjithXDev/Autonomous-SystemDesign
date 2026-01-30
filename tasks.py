@@ -1,102 +1,77 @@
 from crewai import Task
 
-
-def create_tasks(
-    requirement_agent,
-    planning_agent,
-    architect_agent,
-    flow_agent,
-    final_agent,
-    user_prompt
-):
+def create_tasks(requirement_agent, architect_agent, final_agent, user_prompt):
 
     requirement_task = Task(
-        description=(
-            f"Analyze the following user input and extract structured requirements:\n\n"
-            f"User Input: {user_prompt}\n\n"
-            "Identify:\n"
-            "- Functional Requirements\n"
-            "- Non-Functional Requirements\n"
-            "- Constraints\n"
-            "- Assumptions"
-        ),
-        expected_output=(
-            "A structured list containing functional requirements, "
-            "non-functional requirements, constraints, and assumptions."
-        ),
+        description=f"""
+Analyze the following system idea and extract FULL details.
+
+User Input:
+{user_prompt}
+
+MANDATORY:
+- Functional Requirements (numbered & explained)
+- Non-Functional Requirements
+- Constraints
+- Assumptions
+
+Do NOT summarize.
+""",
+        expected_output="A detailed and structured requirements document.",
         agent=requirement_agent
     )
 
-    planning_task = Task(
-        description=(
-            "Create a detailed system plan strictly based on the extracted requirements. "
-            "Include:\n"
-            "- High-level system approach\n"
-            "- Recommended technology stack\n"
-            "- Architectural strategy"
-        ),
-        expected_output=(
-            "A clear and logical system plan including architecture choice and tech stack."
-        ),
-        agent=planning_agent,
+    architecture_task = Task(
+        description="""
+Based strictly on the extracted requirements, design the COMPLETE system.
+
+Include ALL:
+1. High-Level System Approach
+2. System Architecture Overview
+3. Module Breakdown (each module explained)
+4. Component Interactions
+5. Data Flow
+6. Step-by-Step System Workflow
+7. Security Design
+8. Scalability Design
+""",
+        expected_output="A full system architecture explanation.",
+        agent=architect_agent,
         context=[requirement_task]
     )
 
-    system_design_task = Task(
-        description=(
-            "Design the complete system architecture based on the system plan. "
-            "Include:\n"
-            "- System architecture overview\n"
-            "- Module breakdown\n"
-            "- Component interactions\n"
-            "- Data flow between components"
-        ),
-        expected_output=(
-            "A comprehensive system architecture with clearly defined modules and interactions."
-        ),
-        agent=architect_agent,
-        context=[planning_task]
-    )
+    final_task = Task(
+        description="""
+Create a FULL SYSTEM DESIGN DOCUMENT in MARKDOWN.
 
-    flow_task = Task(
-        description=(
-            "Explain how the system works from start to end in a step-by-step manner. "
-            "Describe user actions and system responses clearly."
-        ),
-        expected_output=(
-            "A clear, easy-to-understand step-by-step operational workflow."
-        ),
-        agent=flow_agent,
-        context=[system_design_task]
-    )
+MANDATORY SECTIONS:
+1. Project Overview (2–3 paragraphs)
+2. Problem Statement
+3. Functional Requirements
+4. Non-Functional Requirements
+5. Constraints
+6. Assumptions
+7. System Architecture Overview
+8. Module-wise Explanation
+9. Component Interactions
+10. Data Flow Explanation
+11. Step-by-Step Workflow
+12. Security Considerations
+13. Scalability Considerations
+14. Conclusion
 
-    final_document_task = Task(
-        description=(
-            "Combine all previous outputs into a professional system design document. "
-            "The document should include:\n"
-            "- Project Overview\n"
-            "- Problem Statement\n"
-            "- Requirements\n"
-            "- System Architecture\n"
-            "- Process Flow\n"
-            "- Conclusion"
-        ),
+Rules:
+- DO NOT summarize
+- DO NOT skip any section
+- Write detailed explanations
+- Output ONLY markdown
+""",
         expected_output=(
-            "A complete, well-structured, and implementation-ready system design document."
+            "A long, detailed markdown system design document suitable "
+            "for a final-year project submission."
         ),
         agent=final_agent,
-        context=[
-            requirement_task,
-            planning_task,
-            system_design_task,
-            flow_task
-        ]
+        context=[requirement_task, architecture_task]
     )
 
-    return [
-        requirement_task,
-        planning_task,
-        system_design_task,
-        flow_task,
-        final_document_task
-    ]
+    return [requirement_task, architecture_task, final_task]

@@ -1,13 +1,13 @@
 # Autonomous Requirement-to-System Design Agent (CrewAI)
 
-## 📌 Overview
+##  Overview
 This project is an **Autonomous Multi-Agent AI System** built using **CrewAI** that converts a natural language project idea into a **complete system design document**.
 
 The system mimics a real software engineering workflow by distributing responsibilities across multiple specialized AI agents such as Requirement Analyst, Planner, Architect, Process Explainer, and Documentation Agent.
 
 ---
 
-## 🎯 Problem Statement
+##  Problem Statement
 In real-world software development, converting a vague idea into a structured system design requires:
 - Requirement analysis
 - System planning
@@ -20,7 +20,7 @@ This project automates the entire pipeline using AI agents.
 
 ---
 
-## 🧠 Solution Approach
+##  Solution Approach
 The solution uses **CrewAI’s sequential multi-agent orchestration** model.
 
 Each agent:
@@ -32,7 +32,7 @@ This ensures structured reasoning and deterministic output.
 
 ---
 
-## 🤖 Agents Used
+##  Agents Used
 
 ### 1. Requirement Analysis Agent
 - Extracts functional requirements
@@ -59,7 +59,7 @@ This ensures structured reasoning and deterministic output.
 
 ---
 
-## 🔁 Execution Flow
+##  Execution Flow
 
 User Input
 ↓
@@ -76,7 +76,7 @@ Final System Design Document
 
 ---
 
-## 🛠️ Technologies Used
+##  Technologies Used
 - Python
 - CrewAI
 - Groq LLM (llama-3.1-8b-instant)
@@ -87,7 +87,7 @@ Final System Design Document
 
 ## 📂 Project Structure
 
-Autonomous_System_Design/
+## Autonomous_System_Design/
 │
 ├── agents.py # Agent definitions
 ├── tasks.py # Task definitions
@@ -100,7 +100,7 @@ Autonomous_System_Design/
 
 ---
 
-## 🚀 Key Highlights
+##  Key Highlights
 - Multi-agent AI orchestration  
 - Sequential reasoning pipeline  
 - Real-world system design automation  
@@ -110,5 +110,5 @@ Autonomous_System_Design/
 ---
 
 
-## 🏁 Conclusion
+##  Conclusion
 This project demonstrates how multiple AI agents can collaboratively perform complex engineering tasks that traditionally require human teams. It showcases practical skills in **AI orchestration, system design, and applied large language models**, making it a strong industry-ready project.
